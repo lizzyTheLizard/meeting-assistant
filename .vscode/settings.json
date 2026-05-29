@@ -1,0 +1,7 @@
+{
+    "files.exclude": {
+        "cli/**": true,
+        "backend/**": true,
+        "testdatagenerator/**": true,
+    }
+}

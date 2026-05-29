@@ -1,0 +1,22 @@
+{
+	"folders": [
+		{
+			"name": "CLI",
+			"path": "../cli"
+		},
+		{
+			"name": "Backend",
+			"path": "../backend"
+		},
+		{
+			"name": "TestDataGenerator",
+			"path": "../testdatagenerator"
+		},
+		{
+			"name": "Root",
+			"path": ".."
+		},
+	],
+	"settings": {
+	}
+}
