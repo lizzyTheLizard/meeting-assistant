@@ -53,21 +53,19 @@ docker run -p 8080:8080 meeting-assistant-backend
 
 # Run the CLI
 cd cli
-python -m cli
+uv run python -m cli
 ```
 
 ## Develop
 
-Each component is an independent Python project with its own virtual environment. Dependencies are declared in each component's `pyproject.toml`:
+Each component is an independent Python project managed with [uv](https://docs.astral.sh/uv/). Dependencies are declared in each component's `pyproject.toml`:
 
 ```bash
 cd <component>          # cli | backend | testdatagenerator
-python -m venv .venv
-.venv\Scripts\activate  # Windows
-pip install -e ".[dev]" # installs the component + dev dependencies (ruff, pyright, pytest)
+uv sync                 # creates .venv and installs all dependencies (including dev group)
 ```
 
-The `-e` flag installs the component in editable mode so source changes are picked up without reinstalling. `[dev]` pulls in the optional development dependencies defined in `pyproject.toml`.
+`uv sync` installs the component in editable mode and generates a `uv.lock` lockfile for reproducible installs. Source changes are picked up without reinstalling.
 
 Tooling (configured in each component's `pyproject.toml`):
 
@@ -76,6 +74,14 @@ Tooling (configured in each component's `pyproject.toml`):
 | `ruff` | Linting and formatting |
 | `pyright` | Static type checking |
 | `pytest` | Tests |
+
+Run them via uv so the component's own venv is used:
+
+```bash
+uv run ruff check . && uv run ruff format .
+uv run pyright
+uv run pytest
+```
 
 Generate audio test data:
 

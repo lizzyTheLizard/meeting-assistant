@@ -15,9 +15,9 @@ Meeting Assistant is a fully local, privacy-first tool that helps users prepare 
 Run these commands inside the affected component directory before every commit:
 
 ```bash
-ruff check . && ruff format .   # lint and format
-pyright                          # type checking
-pytest                           # tests
+uv run ruff check . && uv run ruff format .   # lint and format
+uv run pyright                                 # type checking
+uv run pytest                                  # tests
 ```
 
 Also update `README.md` and `CLAUDE.md` when your change affects:
@@ -48,13 +48,11 @@ The following custom skills are available to automate common workflows. Invoke t
 
 ## Development Environment
 
-Each component is an independent Python project. Set up a venv per component:
+Each component is an independent Python project managed with [uv](https://docs.astral.sh/uv/). Set up a component:
 
 ```bash
 cd <component>          # cli | backend | testdatagenerator
-python -m venv .venv
-.venv\Scripts\activate  # Windows  |  source .venv/bin/activate  # Linux/Mac
-pip install -e ".[dev]"
+uv sync                 # creates .venv and installs all deps including dev group
 ```
 
-Ruff and Pyright are configured in each component's `pyproject.toml`. Do not add top-level config files.
+Run tools without activating the venv: `uv run <tool>`. Ruff and Pyright are configured in each component's `pyproject.toml`. Do not add top-level config files.
