@@ -1,9 +1,4 @@
 # CLAUDE.md — Meeting Assistant
-
-AI coding assistant guidelines for this repository.
-
-## Project Overview
-
 Meeting Assistant is a fully local, privacy-first tool that helps users prepare for meetings, record and transcribe audio, track time, and generate meeting protocols. It consists of three independent Python 3.12 components:
 
 - **cli/** — Typer-based user interface; packaged as an exe for end-users
@@ -15,7 +10,7 @@ Meeting Assistant is a fully local, privacy-first tool that helps users prepare 
 Run these commands inside the affected component directory before every commit:
 
 ```bash
-uv run ruff check . && uv run ruff format .   # lint and format
+uv run ruff check . && uv run ruff format .    # lint and format
 uv run pyright                                 # type checking
 uv run pytest                                  # tests
 ```

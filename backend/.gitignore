@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environment (managed by uv)
+.venv/
+
+# Build / dist
+dist/
+*.egg-info/
+
+# uv
+.uv/
+
+# Type checkers
+.mypy_cache/
+.pyright/
+
+# Linter / formatter caches
+.ruff_cache/
+
+# Test
+.pytest_cache/
+htmlcov/
+.coverage
+coverage.xml
+
+# IDE
+.idea/
+.vscode/
+*.swp

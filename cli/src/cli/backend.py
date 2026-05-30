@@ -99,7 +99,7 @@ class BackendThread(threading.Thread):
         return raw * random.random()
 
     def _send_loop(self, ws: Connection) -> None:
-        session_start = {"type": "session.start", "config": self._config}
+        session_start = {"type": "session.start"}
         ws.send(json.dumps(session_start))
         logger.info("Sent session.start")
 

@@ -41,6 +41,7 @@ Ruff is configured per component in `pyproject.toml`. Do not suppress Ruff warni
 - Order imports in three groups, separated by a blank line: stdlib → third-party → local.
 - Never use wildcard imports (`from x import *`).
 - Prefer explicit imports (`from pathlib import Path`) over module-level imports (`import pathlib`) for frequently used symbols.
+- Prefer relative imports (`from .app import App`) over absolute import (`from backend.app import App`)
 
 ## Error handling
 
