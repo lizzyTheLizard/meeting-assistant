@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import logging
 import threading
-from typing import Protocol
 
 from .audio import AudioThread
 from .backend import BackendThread
