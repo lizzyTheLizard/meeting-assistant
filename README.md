@@ -30,6 +30,7 @@ The project consists of three independent components:
 
 - [Python 3.12](https://www.python.org/downloads/)
 - [Docker](https://www.docker.com/) (for the backend)
+- [UV](https://docs.astral.sh/uv/)
 
 ## Usage
 
