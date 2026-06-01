@@ -1,17 +1,23 @@
 import json
 import logging
+from abc import ABC, abstractmethod
 
 from fastapi import WebSocket, WebSocketDisconnect
 
 logger = logging.getLogger(__name__)
 
 
+class WebSocketMessageHandler(ABC):
+    @abstractmethod
+    def handle_message(self, msg_type: str, data: dict) -> bool:
+        pass
+
 class WebSocketHandler:
-    def __init__(self, websocket: WebSocket) -> None:
+    def __init__(self, websocket: WebSocket, handlers: list[WebSocketMessageHandler]):
         self._ws = websocket
+        self._handlers = handlers
 
     async def run(self) -> None:
-        """Accept and process inbound websocket messages until disconnect."""
         await self._ws.accept()
         logger.info("WebSocket connection accepted")
         try:
@@ -27,23 +33,9 @@ class WebSocketHandler:
         except json.JSONDecodeError as exc:
             logger.warning("Invalid client message JSON: %s", exc)
             return
-
         msg_type = data.get("type")
-        if msg_type == "session.start":
-            logger.info("Session started")
-            return
-
-        if msg_type == "audio.chunk":
-            chunk_hex = data.get("data")
-            if not isinstance(chunk_hex, str):
-                logger.warning("Invalid audio.chunk message: missing or invalid data")
+        for handler in self._handlers:
+            if handler.handle_message(msg_type, data):
                 return
-            try:
-                bytes.fromhex(chunk_hex)
-            except ValueError:
-                logger.warning("Invalid audio.chunk message: data is not valid hex")
-                return
-            logger.debug("Audio chunk received")
-            return
-
         logger.warning("Ignoring unsupported websocket message type: %s", msg_type)
+    
